@@ -1,0 +1,17 @@
+name: astrbot_plugin_lucky_stun
+display_name: Lucky STUN 通知
+desc: 接收 Lucky STUN Webhook，持久化各规则最新公网地址，并主动推送到已配置的 QQ 私聊/群；支持命令查询与绑定。
+version: 1.0.0
+author: msk233
+repo: https://github.com/15963360/astrbot_plugin_lucky_stun
+license: AGPL-3.0
+astrbot_version: ">=4.18.0"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - qq_official_webhook
+tags:
+  - lucky
+  - stun
+  - webhook
+  - qq

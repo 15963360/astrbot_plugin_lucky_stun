@@ -1,0 +1,67 @@
+{
+  "listen_host": {
+    "description": "Webhook 监听地址",
+    "type": "string",
+    "default": "0.0.0.0",
+    "hint": "默认 0.0.0.0 表示监听本机全部网卡。Lucky 与 AstrBot 在同一局域网时保持默认即可。"
+  },
+  "listen_port": {
+    "description": "Webhook 监听端口",
+    "type": "int",
+    "default": 18765,
+    "hint": "Lucky 访问的端口。修改后需重载插件。请确保防火墙/Docker 端口映射放行。"
+  },
+  "webhook_path": {
+    "description": "Webhook 路径",
+    "type": "string",
+    "default": "/lucky/stun",
+    "hint": "例如 /lucky/stun。Lucky 接口地址填 http://AstrBot内网IP:端口/该路径。"
+  },
+  "webhook_token": {
+    "description": "Webhook Token（可选）",
+    "type": "string",
+    "default": "",
+    "obvious_hint": true,
+    "hint": "留空则不校验。填写后需在 Header 提供 Authorization: Bearer <token>，或在 URL 加 ?token=<token>。"
+  },
+  "notify_umos": {
+    "description": "推送目标 UMO 列表",
+    "type": "list",
+    "hint": "每个元素是一个会话 UMO，格式为 平台ID:消息类型:会话ID。可先在目标会话发 /sid 查看，或直接在该会话发 /stun绑定。",
+    "obvious_hint": true,
+    "items": {
+      "type": "string"
+    },
+    "default": []
+  },
+  "notify_on_change_only": {
+    "description": "仅当地址变化时推送",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，同一规则的公网 IP/端口与上次相同时不推送到 QQ。首次收到该规则仍会推送。"
+  },
+  "notify_on_manual_test": {
+    "description": "手动测试也推送",
+    "type": "bool",
+    "default": true,
+    "hint": "Lucky 手动触发测试时，即使地址未变化也推送。请在测试 URL 后加 ?test=1，或把接口路径写成 /lucky/stun/test。"
+  },
+  "allow_query_all": {
+    "description": "允许所有人查询",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后，仅 AstrBot 管理员可使用 /stun、/穿透 查询。绑定/解绑始终仅管理员可用。"
+  },
+  "allow_delete_all": {
+    "description": "允许所有人删除记录",
+    "type": "bool",
+    "default": false,
+    "hint": "默认关闭，仅 AstrBot 管理员可用 /stun删除。打开后普通成员也能删除已保存的规则记录。"
+  },
+  "message_template": {
+    "description": "推送消息模板",
+    "type": "text",
+    "default": "【Lucky STUN】规则 {ruleName} 公网地址已更新\n地址: {addr}\nIP: {ip}\n端口: {port}\n时间: {time}",
+    "hint": "可用占位符：{ruleName} {ipAddr} {ip} {port} {time} {addr}。{ipAddr} 为 Lucky 原始值（常为 IP:端口），{addr} 为规范化后的 IP:端口，{ip} 为纯 IP。"
+  }
+}
